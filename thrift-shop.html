@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | ThriftHub</title>
+    <script src="transition.js"></script>
+    <link rel="stylesheet" href="thrift.css">
+    <link rel="stylesheet" href="shop.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- TOP INFO BAR -->
+    <div class="info">
+        <div class="info-1"><i class="fa-solid fa-truck"></i>Free shipping on orders over N15,000</div>
+        <div class="info-2">Easy Returns | Secure Payment</div>
+    </div>
+
+    <!-- HEADER (same as home, "Shop" is active) -->
+    <header>
+        <img src="./thrifthub-images/1-hero-banners/thrift-logo.jpeg" alt="ThriftHub">
+
+        <div class="thrift-links">
+            <a href="index.html">Home</a>
+            <a href="shop.html" class="active">Shop</a>
+            <a href="thrift-about.html">About</a>
+            <a href="thrift-deals.html">Deals</a>
+            <a href="thrift-contact.html">Contact</a>
+        </div>
+
+        <div class="thrift-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchInput" placeholder="Search for clothes...">
+        </div>
+
+        <div class="thrift-icon">
+            <a href="#" aria-label="Account"><i class="fa-solid fa-user"></i></a>
+            <a href="#" class="icon-wrap" aria-label="Wishlist"><i class="fa-regular fa-heart"></i><span class="badge" id="wishCount">0</span></a>
+            <a href="thrift-cart.html" class="icon-wrap" aria-label="Cart"><i class="fa-solid fa-cart-shopping"></i><span class="badge" id="cartCount">0</span></a>
+        </div>
+    </header>
+
+    <!-- PAGE BANNER -->
+    <section class="shop-banner">
+        <div class="shop-banner-text">
+            <h1>Shop Our Collection</h1>
+            <p>Find unique, stylish and affordable thrift fashion.</p>
+        </div>
+        <div class="breadcrumb">
+            <a href="thrift-home.html"><i class="fa-solid fa-house"></i> Home</a>
+            <i class="fa-solid fa-angle-right"></i>
+            <span>Shop</span>
+        </div>
+    </section>
+
+    <!-- SHOP LAYOUT -->
+    <section class="shop-layout">
+
+        <!-- FILTER SIDEBAR -->
+        <aside class="filters" id="filters">
+            <div class="filters-title">
+                <h2>Filter Products</h2>
+                <button class="filters-close" id="filtersClose" aria-label="Close filters"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="filter-group">
+                <button class="filter-head" type="button">Category <i class="fa-solid fa-chevron-up"></i></button>
+                <div class="filter-body" id="categoryList">
+                    <!-- filled by shop.js -->
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <button class="filter-head" type="button">Price Range <i class="fa-solid fa-chevron-up"></i></button>
+                <div class="filter-body">
+                    <label class="opt"><input type="radio" name="price" value="any" checked> Any Price</label>
+                    <label class="opt"><input type="radio" name="price" value="0-5000"> ₦0 – ₦5,000</label>
+                    <label class="opt"><input type="radio" name="price" value="5000-10000"> ₦5,000 – ₦10,000</label>
+                    <label class="opt"><input type="radio" name="price" value="10000-15000"> ₦10,000 – ₦15,000</label>
+                    <label class="opt"><input type="radio" name="price" value="15000-max"> Above ₦15,000</label>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <button class="filter-head" type="button">Size <i class="fa-solid fa-chevron-up"></i></button>
+                <div class="filter-body size-row" id="sizeList">
+                    <button type="button" class="size-btn" data-size="S">S</button>
+                    <button type="button" class="size-btn" data-size="M">M</button>
+                    <button type="button" class="size-btn" data-size="L">L</button>
+                    <button type="button" class="size-btn" data-size="XL">XL</button>
+                    <button type="button" class="size-btn" data-size="XXL">XXL</button>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <button class="filter-head" type="button">Condition <i class="fa-solid fa-chevron-up"></i></button>
+                <div class="filter-body" id="conditionList">
+                    <label class="opt"><input type="checkbox" value="Excellent"> Excellent</label>
+                    <label class="opt"><input type="checkbox" value="Very Good"> Very Good</label>
+                    <label class="opt"><input type="checkbox" value="Good"> Good</label>
+                </div>
+            </div>
+
+            <button class="apply-btn" id="applyFilters"><i class="fa-solid fa-cart-shopping"></i> Apply Filters</button>
+            <button class="clear-btn" id="clearFilters"><i class="fa-solid fa-rotate"></i> Clear All</button>
+
+            <!-- promo card -->
+            <a href="#" class="side-promo">
+                <div class="side-promo-text">
+                    <i class="fa-solid fa-tag"></i>
+                    <h3>Get 20% Off</h3>
+                    <p>on your first order</p>
+                    <span class="side-promo-btn">Shop Now <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+            </a>
+        </aside>
+
+        <!-- PRODUCTS -->
+        <div class="shop-main">
+            <div class="shop-toolbar">
+                <button class="filter-toggle" id="filterToggle"><i class="fa-solid fa-sliders"></i> Filters</button>
+                <p class="result-count" id="resultCount">Showing 0 products</p>
+
+                <div class="toolbar-right">
+                    <label for="sortSelect">Sort by:</label>
+                    <select id="sortSelect">
+                        <option value="popular">Most Popular</option>
+                        <option value="low">Price: Low to High</option>
+                        <option value="high">Price: High to Low</option>
+                        <option value="discount">Biggest Discount</option>
+                    </select>
+                    <button class="view-btn active" id="gridBtn" aria-label="Grid view"><i class="fa-solid fa-table-cells-large"></i></button>
+                    <button class="view-btn" id="listBtn" aria-label="List view"><i class="fa-solid fa-list"></i></button>
+                </div>
+            </div>
+
+            <div class="product-grid" id="productGrid">
+                <!-- cards rendered by shop.js -->
+            </div>
+
+            <div class="pagination" id="pagination"></div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-main">
+
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <img src="./thrifthub-images/1-hero-banners/thrift-logo-light.png" alt="ThriftHub Logo">
+                </div>
+                <p>Wear it. Love it. Repeat.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="thrift-home.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="thrift-about.html">About</a>
+                <a href="thrift-contact.html">Contact</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Help</h4>
+                <a href="#">FAQs</a>
+                <a href="#">Shipping Info</a>
+                <a href="#">Returns &amp; Exchanges</a>
+                <a href="#">Size Guide</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="socials">
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-news">
+                <h4><i class="fa-solid fa-envelope"></i> Join Our Newsletter</h4>
+                <p>Get exclusive deals and updates.</p>
+                <form class="news-form footer-news-form">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 ThriftHub. All rights reserved.</p>
+            <div class="footer-bottom-right">
+                <span>Shop Smart. Shop Thrift.</span>
+                <span class="pay-icons">
+                    <i class="fa-brands fa-cc-visa"></i>
+                    <i class="fa-brands fa-cc-mastercard"></i>
+                    <span class="paystack"><i class="fa-solid fa-bars-staggered"></i> Paystack</span>
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="shop.js"></script>
+</body>
+</html>

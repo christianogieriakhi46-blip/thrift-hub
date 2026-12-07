@@ -1,0 +1,6 @@
+USED IN: Shop page, Deals/Special Offers, Mixed Style Bundle (jacket-leather-bomber, varsity-black-white).
+
+jacket-leather-bomber.webp  <-  1000185409.jpg  (good near the top of Shop)
+jacket-hooded-utility.webp  <-  1000185411.jpg
+varsity-black-white.webp  <-  1000185410.jpg  (matches hero mockup; GAMBIT patch visible)
+varsity-green.webp  <-  1000185412.jpg  (EYEVIEW tag and 0929 patch visible)

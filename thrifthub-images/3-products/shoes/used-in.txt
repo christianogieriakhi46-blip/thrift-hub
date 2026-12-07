@@ -1,0 +1,10 @@
+USED IN: Shop page (Shoes) and Special Offers (sneakers-white = Air Force 1 card).
+
+sneakers-white.webp  <-  1000185427.jpg  (Nike swoosh visible, name it generically)
+sneakers-bw-chunky.webp  <-  1000185426.jpg  (also cat-shoes tile)
+sneakers-white-navy.webp  <-  1000185420.jpg
+sneakers-vans.webp  <-  1000185425.jpg  (Vans label visible)
+sneakers-running-gray.webp  <-  1000185423.jpg  (small and low-res)
+shoes-derby-brown.webp  <-  1000185421.jpg
+shoes-derby-black.webp  <-  1000185422.jpg
+loafers-black.webp  <-  1000185428.jpg  (women's shoes)

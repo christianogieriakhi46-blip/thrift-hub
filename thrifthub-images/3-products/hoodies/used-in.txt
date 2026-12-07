@@ -1,0 +1,7 @@
+USED IN: Shop page, Home 'Featured Finds' (hoodie-beige = Essentials Hoodie), Hoodie Bundle (hoodie-cream, hoodie-gray, hoodie-burgundy-zip), Mixed Style Bundle (hoodie-beige).
+
+hoodie-beige.webp  <-  1000185385.jpg  (Essentials Hoodie card; crop out the hand)
+hoodie-cream.webp  <-  1000185391.jpg  (cleanest of the set)
+hoodie-gray.webp  <-  1000185393.jpg  (SHEIN tag visible, crop or replace)
+hoodie-burgundy-zip.webp  <-  1000185394.jpg  (standout Shop item)
+hoodie-blue.webp  <-  1000185386.jpg  (printed chest text, avoid if you want unbranded)

@@ -1,0 +1,6 @@
+USED IN: Shop page (Men's and Women's Fashion).
+
+shirt-plaid-beige.webp  <-  1000185401.jpg  (same photo as cat-mens)
+shirt-white-utility.webp  <-  1000185405.jpg
+shirt-patterned.webp  <-  1000185404.jpg
+top-crop-check.webp  <-  1000185408.jpg  (only women's top; SHEIN tag visible)

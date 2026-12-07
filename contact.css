@@ -1,0 +1,663 @@
+/* =========================================================
+   CONTACT PAGE  (loads AFTER thrift.css)
+   Every class here starts with "ct-" on purpose, so nothing can
+   clash with the other pages. Keep this as its own file.
+   ========================================================= */
+
+:root {
+    --ct-scale: 1.2;       /* makes everything below the header bigger. 1 = normal, 1.3 = much bigger */
+    --ct-panel: #f6f4fb;   /* soft lavender-grey panels */
+    --ct-line: #e4def2;
+    --ct-ink: #1b1530;
+    --ct-soft: #6b6480;
+}
+
+/* scale every section below the header */
+.ct-hero,
+.ct-main,
+.ct-lower,
+.ct-news-wrap,
+.site-footer {
+    zoom: var(--ct-scale);
+}
+
+/* ---------- HERO ---------- */
+.ct-hero {
+    position: relative;
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: #0c0c0f;
+    color: #fff;
+    margin-top: -2em;
+}
+
+.ct-hero-img {
+    position: absolute;
+    inset: 0;
+    background: url('./thrifthub-images/1-hero-banners/hero-contact.webp') center 38% / cover no-repeat;
+}
+
+.ct-hero-img::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(10, 8, 18, 0.92) 0%, rgba(10, 8, 18, 0.7) 38%, rgba(10, 8, 18, 0.25) 100%);
+}
+
+.ct-hero-text {
+    position: relative;
+    z-index: 2;
+    max-width: 40rem;
+    padding: 2.2rem 0 2.2rem 5rem;
+}
+
+.ct-kicker {
+    display: block;
+    margin-bottom: 0.7rem;
+    color: var(--purple-light);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.ct-hero h1 {
+    margin-bottom: 1rem;
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(2.5rem, 4.4vw, 4rem);
+    font-weight: 800;
+    line-height: 1.03;
+}
+
+.ct-hero-text p {
+    margin-bottom: 1.6rem;
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+
+.ct-hero-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.9rem 1.8rem;
+    background: var(--purple);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 999px;
+    transition: background 0.3s, transform 0.3s, gap 0.3s;
+}
+
+.ct-hero-btn:hover {
+    background: var(--purple-dark);
+    transform: translateY(-2px);
+    gap: 0.95rem;
+}
+
+/* handwritten "Shop Smart." */
+.ct-script {
+    position: absolute;
+    z-index: 2;
+    right: 7%;
+    top: 50%;
+    transform: translateY(-50%) rotate(-9deg);
+    font-family: 'Caveat', 'Segoe Script', 'Brush Script MT', cursive;
+    font-size: clamp(2.6rem, 4.4vw, 4rem);
+    font-weight: 700;
+    line-height: 0.95;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+}
+
+.ct-script::after {
+    content: "";
+    display: block;
+    width: 120%;
+    height: 4px;
+    margin-top: 0.5rem;
+    border-radius: 4px;
+    background: #fff;
+    transform: rotate(-6deg);
+}
+
+/* ---------- shared wrappers ---------- */
+.ct-main,
+.ct-lower {
+    padding: 1.3rem 1.2rem 0;
+    background: #fff;
+}
+
+.ct-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.48fr) minmax(0, 1fr);
+    gap: 1.1rem;
+    max-width: 1300px;
+    margin: 0 auto;
+    align-items: stretch;
+}
+
+.ct-grid-2 {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding-bottom: 1.1rem;
+}
+
+/* ---------- INFO CARDS ---------- */
+.ct-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.ct-card {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    padding: 0.9rem 1.2rem;
+    background: var(--ct-panel);
+    border-radius: 14px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.ct-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(124, 58, 237, 0.14);
+}
+
+.ct-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 3.3rem;
+    height: 3.3rem;
+    border-radius: 50%;
+    background: var(--purple);
+    color: #fff;
+    font-size: 1.25rem;
+}
+
+.ct-card h4 {
+    margin-bottom: 0.25rem;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ct-ink);
+}
+
+.ct-card p {
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+
+.ct-strong,
+.ct-strong a {
+    color: var(--ct-ink);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.ct-strong a:hover {
+    color: var(--purple);
+}
+
+.ct-soft {
+    color: var(--ct-soft);
+}
+
+/* ---------- FORM ---------- */
+.ct-form {
+    padding: 1.4rem 1.6rem 1.5rem;
+    background: var(--ct-panel);
+    border-radius: 14px;
+}
+
+.ct-form-head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+}
+
+.ct-form-head > i {
+    font-size: 2.2rem;
+    color: var(--purple);
+    transform: rotate(-8deg);
+}
+
+.ct-form-head h2,
+.ct-faq-head h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--ct-ink);
+    line-height: 1.2;
+}
+
+.ct-form-head p,
+.ct-faq-head p {
+    font-size: 0.9rem;
+    color: var(--ct-soft);
+}
+
+.ct-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.ct-field {
+    margin-bottom: 0.9rem;
+}
+
+.ct-field label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ct-ink);
+}
+
+.ct-field label b {
+    color: #e11d48;
+}
+
+.ct-field input,
+.ct-field select,
+.ct-field textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    background: #fff;
+    border: 1px solid var(--ct-line);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    color: var(--ct-ink);
+    outline: none;
+    transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.ct-field textarea {
+    min-height: 6.5rem;
+    resize: vertical;
+}
+
+.ct-field input:focus,
+.ct-field select:focus,
+.ct-field textarea:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+}
+
+.ct-field ::placeholder {
+    color: #9a93ad;
+}
+
+.ct-select {
+    position: relative;
+}
+
+.ct-select select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 2.6rem;
+    cursor: pointer;
+}
+
+.ct-select i {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.8rem;
+    color: var(--ct-ink);
+    pointer-events: none;
+}
+
+.ct-err {
+    display: none;
+    margin-top: 0.3rem;
+    font-size: 0.8rem;
+    color: #e11d48;
+}
+
+.ct-field.invalid input,
+.ct-field.invalid textarea {
+    border-color: #e11d48;
+}
+
+.ct-field.invalid .ct-err {
+    display: block;
+}
+
+.ct-send {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    width: 100%;
+    padding: 0.95rem;
+    background: var(--purple);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.ct-send:hover {
+    background: var(--purple-dark);
+    transform: translateY(-2px);
+}
+
+.ct-thanks {
+    display: none;
+    margin-top: 0.9rem;
+    padding: 0.8rem 1rem;
+    background: #ecfdf3;
+    border: 1px solid #a7f0c4;
+    border-radius: 10px;
+    color: #14663a;
+    font-size: 0.92rem;
+    text-align: center;
+}
+
+.ct-thanks.show {
+    display: block;
+}
+
+/* ---------- FAQ ---------- */
+.ct-faq-head {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-bottom: 0.9rem;
+}
+
+.ct-faq-head > div {
+    flex: 1;
+}
+
+.ct-q {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    background: var(--purple);
+    color: #fff;
+    font-size: 1.1rem;
+}
+
+.ct-faq-head h2 {
+    font-size: 1.25rem;
+}
+
+.ct-viewall {
+    flex: none;
+    align-self: flex-start;
+    color: var(--purple);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.ct-viewall:hover {
+    color: var(--purple-dark);
+}
+
+.ct-acc {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.ct-item {
+    background: var(--ct-panel);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.ct-qbtn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    padding: 0.8rem 1rem;
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--ct-ink);
+    text-align: left;
+    cursor: pointer;
+}
+
+.ct-qbtn:hover {
+    color: var(--purple);
+}
+
+.ct-qbtn i {
+    font-size: 0.75rem;
+    transition: transform 0.3s;
+}
+
+.ct-item.open .ct-qbtn i {
+    transform: rotate(180deg);
+}
+
+.ct-ans {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s ease;
+}
+
+.ct-ans p {
+    overflow: hidden;
+    padding: 0 1rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--ct-soft);
+}
+
+.ct-ans a {
+    color: var(--purple);
+}
+
+.ct-item.open .ct-ans {
+    grid-template-rows: 1fr;
+}
+
+.ct-item.open .ct-ans p {
+    padding-bottom: 0.9rem;
+}
+
+/* ---------- MAP ---------- */
+.ct-map {
+    position: relative;
+    min-height: 15rem;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #e8ecf1 linear-gradient(135deg, #e8ecf1, #dfe8e0);
+}
+
+.ct-map iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* ---------- NEWSLETTER BAND ---------- */
+.ct-news-wrap {
+    padding: 0 1.2rem 1.2rem;
+    background: #fff;
+}
+
+.ct-news {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 1.1rem 1.4rem 1.1rem 3.5rem;
+    color: #fff;
+    border-radius: 14px;
+    background: linear-gradient(100deg, #6d28d9 0%, #7c3aed 50%, #5b21b6 100%);
+}
+
+.ct-news-text {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+}
+
+.ct-news-icon {
+    font-size: 2.4rem;
+}
+
+.ct-news h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+.ct-news p {
+    font-size: 0.92rem;
+    opacity: 0.92;
+}
+
+.ct-news-form {
+    display: flex;
+    flex: 0 1 560px;
+    padding: 0.35rem;
+    background: #fff;
+    border-radius: 14px;
+}
+
+.ct-news-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.7rem 1rem;
+    border: none;
+    outline: none;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.ct-news-form button {
+    padding: 0 1.8rem;
+    background: var(--purple-light);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.ct-news-form button:hover {
+    background: var(--purple);
+}
+
+/* ---------- FOOTER BOTTOM LINKS ---------- */
+.ct-legal a {
+    color: #ccc;
+    text-decoration: none;
+}
+
+.ct-legal a:hover {
+    color: var(--purple-light);
+}
+
+.ct-legal span {
+    margin: 0 0.4rem;
+    color: #666;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1100px) {
+    .ct-hero,
+    .ct-main,
+    .ct-lower,
+    .ct-news-wrap,
+    .site-footer {
+        zoom: 1;
+    }
+
+    .ct-grid,
+    .ct-grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ct-hero-text {
+        padding-left: 2rem;
+    }
+
+    .ct-script {
+        right: 3%;
+        font-size: 2.6rem;
+    }
+
+    .ct-news {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1.4rem;
+    }
+
+    .ct-news-form {
+        flex: none;
+        width: 100%;
+    }
+}
+
+@media (max-width: 700px) {
+    .ct-hero {
+        min-height: 420px;
+    }
+
+    .ct-hero-img::after {
+        background: linear-gradient(180deg, rgba(10, 8, 18, 0.6), rgba(10, 8, 18, 0.9));
+    }
+
+    .ct-hero-text {
+        padding: 2rem 1.2rem;
+    }
+
+    .ct-script {
+        display: none;
+    }
+
+    .ct-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    .ct-faq-head {
+        flex-wrap: wrap;
+    }
+
+    .ct-viewall {
+        margin-left: 3.5rem;
+    }
+
+    .ct-news-text {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+    }
+
+    .ct-news-form button {
+        padding: 0 1.1rem;
+    }
+}

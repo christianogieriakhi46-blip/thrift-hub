@@ -1,0 +1,7 @@
+USED IN: Shop by Category tiles on the Home page.
+
+cat-mens.webp  <-  1000185401.jpg  (Men's Fashion tile)
+cat-womens.webp  <-  1000185407.jpg  (Women's Fashion tile)
+cat-shoes.webp  <-  1000185426.jpg  (Shoes tile)
+cat-caps.webp  <-  1000185399.jpg  (Caps & Hats tile)
+cat-others.webp  <-  1000185398.jpg  (Others tile (placeholder, Stussy logo visible))

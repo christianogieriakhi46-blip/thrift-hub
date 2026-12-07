@@ -1,0 +1,8 @@
+USED IN: Shop page (Caps & Hats), Home 'Featured Finds' (cap-washed-gray = NY Cap card).
+
+cap-washed-gray.webp  <-  1000185396.jpg  (NY Cap card, generic text)
+cap-navy-suede.webp  <-  1000185399.jpg  (also cat-caps tile)
+cap-black-graphic.webp  <-  1000185397.jpg
+cap-yankees.webp  <-  1000185395.jpg  (logo visible, placeholder only)
+cap-dodgers.webp  <-  1000185400.jpg  (logo visible, placeholder only)
+beanie-black.webp  <-  1000185398.jpg  (Stussy logo visible, placeholder)

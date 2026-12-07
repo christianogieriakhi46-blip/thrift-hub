@@ -1,0 +1,2041 @@
+/* =========================================================
+   DEALS PAGE  (loads AFTER thrift.css)
+   ========================================================= */
+
+:root {
+    --deals-scale: 1.2;       /* makes everything below the header bigger. 1 = normal, 1.3 = much bigger */
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ---------- HEADER ADDITIONS (active link + badges) ---------- */
+.thrift-links a.active {
+    color: var(--purple);
+    font-weight: 600;
+    border-bottom: 3px solid var(--purple);
+    padding-bottom: 0.2em;
+}
+
+.thrift-icon a {
+    position: relative;
+    color: #111;
+    text-decoration: none;
+}
+
+.thrift-icon .badge {
+    position: absolute;
+    top: -0.55rem;
+    right: -0.7rem;
+    min-width: 1.3rem;
+    height: 1.3rem;
+    padding: 0 0.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e11d48;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 999px;
+}
+
+.thrift-icon .badge.zero {
+    display: none;
+}
+
+/* scale every section below the header */
+.deals-hero,
+.promos,
+.hot,
+.mega,
+.deals-news,
+.site-footer {
+    zoom: var(--deals-scale);
+}
+
+/* ---------- SHARED ---------- */
+.btn-purple {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.95rem 2rem;
+    background: var(--purple);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: background 0.3s, transform 0.3s, gap 0.3s;
+}
+
+.btn-purple:hover {
+    background: var(--purple-dark);
+    transform: translateY(-2px);
+    gap: 1rem;
+}
+
+/* ---------- HERO ---------- */
+.deals-hero {
+    position: relative;
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background:
+        linear-gradient(90deg, rgba(10, 10, 12, 0.95) 0%, rgba(10, 10, 12, 0.82) 35%, rgba(10, 10, 12, 0.35) 70%, rgba(10, 10, 12, 0.15) 100%),
+        url('./thrifthub-images/1-hero-banners/hero-deals.webp') center 72% / cover no-repeat;
+    background-color: #111;
+    color: #fff;
+    margin-top: -2em;
+}
+
+.deals-hero-text {
+    position: relative;
+    z-index: 2;
+    padding: 2rem 5rem;
+}
+
+.pill {
+    display: inline-block;
+    padding: 0.4rem 1.1rem;
+    background: #a78bfa;
+    color: #1b0f3a;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 999px;
+}
+
+.deals-hero h1 {
+    margin: 1rem 0 0.8rem;
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(2.8rem, 5vw, 4.6rem);
+    font-weight: 800;
+    line-height: 1;
+}
+
+.deals-hero h1 span {
+    color: var(--purple-light);
+    font-style: italic;
+}
+
+.deals-hero p {
+    max-width: 22rem;
+    margin-bottom: 1.5rem;
+    font-size: 1.15rem;
+    line-height: 1.45;
+}
+
+/* purple hanging price tag */
+.hero-tag {
+    position: absolute;
+    z-index: 2;
+    right: 9%;
+    top: 0;
+    width: 9.5rem;
+    padding: 4.2rem 1rem 1.6rem;
+    background: var(--purple);
+    color: #fff;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    line-height: 1.05;
+    border-radius: 18px;
+    clip-path: polygon(50% 0, 100% 12%, 100% 100%, 0 100%, 0 12%);
+    transform-origin: top center;
+    transform: rotate(8deg);
+    animation: tagSwing 3.2s ease-in-out infinite;
+    filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.45));
+}
+
+.hero-tag::before {
+    content: "";
+    position: absolute;
+    top: 1.1rem;
+    left: 50%;
+    width: 14px;
+    height: 14px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: #111;
+}
+
+.hero-tag span {
+    display: block;
+    font-size: 1.25rem;
+}
+
+.hero-tag strong {
+    display: block;
+    font-size: 3.2rem;
+    line-height: 1;
+}
+
+@keyframes tagSwing {
+    0%, 100% { transform: rotate(6deg); }
+    50%      { transform: rotate(11deg); }
+}
+
+/* ---------- 3 PROMO CARDS ---------- */
+.promos {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.2rem;
+    padding: 1.5rem 1.5rem 1.2rem;
+    background: #fff;
+}
+
+.promo {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 140px;
+    overflow: hidden;
+    border-radius: 16px;
+}
+
+.promo h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.promo p {
+    font-size: 0.9rem;
+}
+
+/* flash */
+.promo-flash {
+    background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+    color: #fff;
+    padding: 1.3rem 1.6rem;
+    gap: 1.2rem;
+}
+
+.promo-bolt {
+    font-size: 2.6rem;
+    color: #c4b5fd;
+}
+
+.countdown {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.7rem;
+}
+
+.cd-box {
+    min-width: 3.3rem;
+    padding: 0.35rem 0.4rem;
+    background: #111;
+    border-radius: 9px;
+    text-align: center;
+    line-height: 1.1;
+}
+
+.cd-box b {
+    display: block;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.25rem;
+}
+
+.cd-box small {
+    font-size: 0.68rem;
+    color: #ccc;
+}
+
+.cd-sep {
+    font-weight: 700;
+}
+
+/* offers + bundle share a layout */
+.promo-offers,
+.promo-bundle {
+    justify-content: space-between;
+    padding: 1.3rem 0 1.3rem 1.6rem;
+}
+
+.promo-offers {
+    background: linear-gradient(135deg, #f3effd 0%, #e7defb 100%);
+    color: #111;
+}
+
+.promo-bundle {
+    background: #111;
+    color: #fff;
+}
+
+.promo-offers .promo-body,
+.promo-bundle .promo-body {
+    position: relative;
+    z-index: 2;
+}
+
+.promo-title {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.promo-title > i {
+    font-size: 2.3rem;
+    color: var(--purple);
+}
+
+.promo-bundle .promo-title > i {
+    color: #a78bfa;
+    transform: rotate(-20deg);
+}
+
+.promo-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1.3rem;
+    background: #fff;
+    border: 1.5px solid var(--purple);
+    border-radius: 999px;
+    color: #111;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background 0.3s, color 0.3s, gap 0.3s;
+}
+
+.promo-btn:hover {
+    background: var(--purple);
+    color: #fff;
+    gap: 0.8rem;
+}
+
+.promo-btn.light {
+    background: transparent;
+    border-color: #fff;
+    color: #fff;
+}
+
+.promo-btn.light:hover {
+    background: #fff;
+    color: #111;
+}
+
+.promo-img {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 46%;
+    background-size: cover;
+    background-position: center 30%;
+    transition: transform 0.5s;
+}
+
+.promo-img::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.promo-offers .promo-img::after {
+    background: linear-gradient(90deg, #ece4fc 0%, rgba(236, 228, 252, 0) 45%);
+}
+
+.promo-bundle .promo-img::after {
+    background: linear-gradient(90deg, #111 0%, rgba(17, 17, 17, 0) 45%);
+}
+
+.promo:hover .promo-img {
+    transform: scale(1.06);
+}
+
+/* ---------- HOT DEALS ---------- */
+.hot {
+    padding: 1.2rem 1.5rem 1.8rem;
+    background: #fff;
+}
+
+.hot-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.2rem;
+}
+
+.hot-head h2 {
+    padding-left: 0.9rem;
+    border-left: 5px solid var(--purple);
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: #111;
+}
+
+.view-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: #111;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.3s, gap 0.3s;
+}
+
+.view-all:hover {
+    color: var(--purple);
+    gap: 0.8rem;
+}
+
+.hot-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1rem;
+}
+
+.deal-card {
+    display: flex;
+    flex-direction: column;
+    padding: 0.5rem;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.deal-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.13);
+}
+
+.deal-img {
+    position: relative;
+    aspect-ratio: 1 / 1.05;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #ebe8e6;
+}
+
+.deal-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+    display: block;
+    transition: transform 0.5s;
+}
+
+.deal-card:hover .deal-img img {
+    transform: scale(1.06);
+}
+
+.deal-off {
+    position: absolute;
+    right: 0.5rem;
+    top: 0.5rem;
+    padding: 0.2rem 0.65rem;
+    background: var(--purple);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border-radius: 999px;
+}
+
+.deal-wish {
+    position: absolute;
+    left: 0.5rem;
+    top: 0.5rem;
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    border-radius: 50%;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s, color 0.2s;
+}
+
+.deal-wish:hover {
+    transform: scale(1.15);
+}
+
+.deal-wish.active {
+    color: #e11d48;
+}
+
+.deal-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 0.7rem 0.3rem 0.2rem;
+}
+
+.deal-info h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #111;
+    margin-bottom: 0.3rem;
+}
+
+.deal-price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-top: auto;
+    margin-bottom: 0.7rem;
+}
+
+.deal-price b {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1rem;
+    color: var(--purple);
+}
+
+.deal-price s {
+    font-size: 0.82rem;
+    color: #888;
+}
+
+.deal-add {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.6rem;
+    background: #111;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.deal-add:hover,
+.deal-add.added {
+    background: var(--purple);
+}
+
+/* ---------- BIG BANNER ---------- */
+.mega {
+    padding: 0 1.5rem 2rem;
+    background: #fff;
+}
+
+.mega-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    min-height: 150px;
+    padding: 1.5rem 3rem;
+    color: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    background: linear-gradient(110deg, #7c3aed 0%, #5b21b6 60%, #3b1a73 100%);
+}
+
+.mega-img {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 28%;
+    background: url('./thrifthub-images/1-hero-banners/hero-bundles.webp') center / cover no-repeat;
+    clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.mega-bag {
+    position: relative;
+    z-index: 1;
+    width: 5.5rem;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.mega-bag i {
+    font-size: 5rem;
+    opacity: 0.55;
+}
+
+.mega-bag b {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 1.6rem;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.8rem;
+}
+
+.mega-text {
+    position: relative;
+    z-index: 1;
+}
+
+.mega-text p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+}
+
+.mega-text h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(2.2rem, 3.6vw, 3.3rem);
+    font-weight: 800;
+    line-height: 1.05;
+}
+
+.mega-text span {
+    font-size: 0.95rem;
+}
+
+.mega-divider {
+    position: relative;
+    z-index: 1;
+    width: 1px;
+    align-self: stretch;
+    margin: 0.4rem 1rem;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.mega-btn {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.9rem 1.8rem;
+    background: #fff;
+    color: var(--purple-dark);
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 999px;
+    transition: background 0.3s, color 0.3s, gap 0.3s;
+}
+
+.mega-btn:hover {
+    background: #111;
+    color: #fff;
+    gap: 1rem;
+}
+
+/* ---------- NEWSLETTER BAND ---------- */
+.deals-news {
+    background: #111;
+    padding: 1.6rem 5rem;
+}
+
+.deals-news-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.deals-news-text {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    color: #fff;
+}
+
+.deals-news .news-icon {
+    width: 3.4rem;
+    height: 3.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--purple);
+    border-radius: 12px;
+    font-size: 1.5rem;
+}
+
+.deals-news h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.deals-news p {
+    margin-top: 0.2rem;
+    font-size: 0.95rem;
+    color: #ccc;
+}
+
+.deals-news-form {
+    display: flex;
+    flex: 0 1 600px;
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.deals-news-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 1rem 1.4rem;
+    border: none;
+    outline: none;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.deals-news-form button {
+    padding: 0 2.4rem;
+    background: var(--purple);
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.deals-news-form button:hover {
+    background: var(--purple-dark);
+}
+
+/* ---------- FOOTER BOTTOM LINKS ---------- */
+.footer-bottom .legal a {
+    color: #ccc;
+    text-decoration: none;
+}
+
+.footer-bottom .legal a:hover {
+    color: var(--purple-light);
+}
+
+.footer-bottom .legal span {
+    margin: 0 0.4rem;
+    color: #666;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1100px) {
+    .deals-hero,
+    .promos,
+    .hot,
+    .mega,
+    .deals-news,
+    .site-footer {
+        zoom: 1;
+    }
+
+    .deals-hero-text {
+        padding: 2rem 2.5rem;
+    }
+
+    .hero-tag {
+        right: 4%;
+        width: 8rem;
+    }
+
+    .promos {
+        grid-template-columns: 1fr;
+    }
+
+    .hot-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .mega-card {
+        flex-wrap: wrap;
+        padding: 1.5rem 2rem;
+    }
+
+    .mega-img {
+        display: none;
+    }
+
+    .mega-divider {
+        display: none;
+    }
+
+    .deals-news {
+        padding: 1.6rem 2rem;
+    }
+
+    .deals-news-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .deals-news-form {
+        width: 100%;
+        flex: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .deals-hero {
+        min-height: 380px;
+        align-items: flex-end;
+    }
+
+    .deals-hero-text {
+        padding: 2rem 1.5rem;
+    }
+
+    .hero-tag {
+        right: 1rem;
+        width: 6.5rem;
+        padding-top: 3.2rem;
+    }
+
+    .hero-tag strong {
+        font-size: 2.3rem;
+    }
+
+    .hot-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .mega-bag {
+        display: none;
+    }
+
+    .countdown {
+        flex-wrap: wrap;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   SPECIAL OFFERS PAGE  (loads AFTER thrift.css)
+   Every class here starts with "so-" on purpose, so nothing can
+   clash with the Home, Shop, About or Deals pages.
+   ========================================================= */
+
+:root {
+    --so-scale: 1.2;       /* makes everything below the header bigger. 1 = normal, 1.3 = much bigger */
+    --so-lavender: #f3effd;
+}
+
+/* scale every section below the header */
+.so-hero,
+.so-list,
+.so-hurry-wrap,
+.so-news,
+.site-footer {
+    zoom: var(--so-scale);
+}
+
+/* ---------- HERO ---------- */
+.so-hero {
+    position: relative;
+    min-height: 330px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: #0c0c0f;
+    color: #fff;
+    margin-top: -2em;
+}
+
+/* photo on the right, soft diagonal edge into the dark panel */
+.so-hero-img {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 62%;
+    background: url('./thrifthub-images/1-hero-banners/hero-offers.webp') center 27% / cover no-repeat;
+    clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.so-hero-img::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(12, 12, 15, 0.85) 0%, rgba(12, 12, 15, 0) 45%);
+}
+
+.so-hero-text {
+    position: relative;
+    z-index: 2;
+    max-width: 38rem;
+    padding: 2rem 0 2rem 5rem;
+}
+
+.so-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 1.1rem;
+    background: var(--purple);
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 999px;
+}
+
+.so-hero h1 {
+    margin: 1rem 0 0.9rem;
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(2.4rem, 4.3vw, 4rem);
+    font-weight: 700;
+    line-height: 1.05;
+}
+
+.so-hero h1 span {
+    color: var(--purple-light);
+}
+
+.so-hero-text p {
+    max-width: 26rem;
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+    line-height: 1.45;
+}
+
+.so-hero-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.9rem 1.9rem;
+    background: var(--purple);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 999px;
+    transition: background 0.3s, transform 0.3s, gap 0.3s;
+}
+
+.so-hero-btn:hover {
+    background: var(--purple-dark);
+    transform: translateY(-2px);
+    gap: 1rem;
+}
+
+/* "Save Big!" hanging tag */
+.so-tag {
+    position: absolute;
+    z-index: 3;
+    right: 7%;
+    top: 0;
+    width: 9.5rem;
+    padding: 4.2rem 1rem 1.8rem;
+    background: var(--purple);
+    color: #fff;
+    text-align: center;
+    border-radius: 18px;
+    clip-path: polygon(50% 0, 100% 12%, 100% 100%, 0 100%, 0 12%);
+    transform-origin: top center;
+    transform: rotate(8deg);
+    animation: soSwing 3.2s ease-in-out infinite;
+    filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.45));
+}
+
+.so-tag::before {
+    content: "";
+    position: absolute;
+    top: 1.1rem;
+    left: 50%;
+    width: 14px;
+    height: 14px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: #111;
+}
+
+.so-tag span {
+    display: block;
+    font-family: 'Caveat', 'Segoe Script', 'Brush Script MT', cursive;
+    font-size: 2.7rem;
+    font-weight: 700;
+    line-height: 0.95;
+    transform: rotate(-8deg);
+}
+
+@keyframes soSwing {
+    0%, 100% { transform: rotate(6deg); }
+    50%      { transform: rotate(11deg); }
+}
+
+/* ---------- OFFER CARDS ---------- */
+.so-list {
+    padding: 1.6rem 1.5rem 1.4rem;
+    background: #fff;
+}
+
+.so-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.2rem;
+}
+
+.so-head h2 {
+    padding-left: 0.9rem;
+    border-left: 5px solid var(--purple);
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: #111;
+}
+
+.so-limited {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--purple);
+    font-weight: 600;
+}
+
+.so-limited i {
+    width: 1.9rem;
+    height: 1.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--purple);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 0.95rem;
+}
+
+.so-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.1rem;
+}
+
+.so-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 48% 1fr;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.5rem;
+    background: var(--so-lavender);
+    border: 1px solid #ebe5fa;
+    border-radius: 16px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.so-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 28px rgba(124, 58, 237, 0.18);
+}
+
+.so-img {
+    position: relative;
+    aspect-ratio: 1 / 1.08;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #e6e3e0;
+}
+
+.so-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+    display: block;
+    transition: transform 0.5s;
+}
+
+.so-card:hover .so-img img {
+    transform: scale(1.06);
+}
+
+.so-off {
+    position: absolute;
+    left: 0.5rem;
+    top: 0.5rem;
+    padding: 0.28rem 0.7rem;
+    background: var(--purple);
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    border-radius: 999px;
+    box-shadow: 0 4px 10px rgba(124, 58, 237, 0.4);
+}
+
+.so-info {
+    display: flex;
+    flex-direction: column;
+    padding: 0.3rem 0.5rem 0.3rem 0;
+}
+
+.so-info h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 0.35rem;
+}
+
+.so-info p {
+    font-size: 0.88rem;
+    line-height: 1.4;
+    color: #555;
+    margin-bottom: 0.6rem;
+}
+
+.so-price {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--purple);
+}
+
+.so-old {
+    margin-bottom: 0.7rem;
+    font-size: 0.85rem;
+    color: #888;
+    text-decoration: line-through;
+}
+
+.so-add {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.65rem 0.4rem;
+    background: #111;
+    color: #fff;
+    border: none;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.so-add:hover,
+.so-add.added {
+    background: var(--purple);
+}
+
+/* ---------- HURRY BANNER ---------- */
+.so-hurry-wrap {
+    padding: 0.6rem 1.5rem 2rem;
+    background: #fff;
+}
+
+.so-hurry {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+    padding: 1.4rem 2.4rem;
+    color: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    background: linear-gradient(110deg, #7c3aed 0%, #6d28d9 55%, #5b21b6 100%);
+}
+
+.so-stopwatch {
+    font-size: 3.6rem;
+    color: rgba(255, 255, 255, 0.95);
+}
+
+.so-hurry-text h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(1.3rem, 2.2vw, 1.9rem);
+    font-weight: 600;
+}
+
+.so-hurry-text p {
+    margin-top: 0.2rem;
+    font-size: 1rem;
+}
+
+.so-hurry-btn {
+    position: relative;
+    z-index: 2;
+    margin-left: auto;
+    margin-right: 6rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.85rem 1.8rem;
+    background: #fff;
+    color: #111;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 999px;
+    transition: background 0.3s, color 0.3s, gap 0.3s;
+}
+
+.so-hurry-btn:hover {
+    background: #111;
+    color: #fff;
+    gap: 1rem;
+}
+
+.so-hurry-bag {
+    position: absolute;
+    right: 2.2rem;
+    bottom: -1.2rem;
+    font-size: 6rem;
+    color: rgba(255, 255, 255, 0.2);
+    transform: rotate(12deg);
+}
+
+/* ---------- NEWSLETTER BAND ---------- */
+.so-news {
+    background: #111;
+    padding: 1.6rem 5rem;
+}
+
+.so-news-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.so-news-text {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    color: #fff;
+}
+
+.so-news-icon {
+    width: 3.4rem;
+    height: 3.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--purple);
+    border-radius: 12px;
+    font-size: 1.5rem;
+}
+
+.so-news h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.so-news p {
+    margin-top: 0.2rem;
+    font-size: 0.95rem;
+    color: #ccc;
+}
+
+.so-news-form {
+    display: flex;
+    flex: 0 1 600px;
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.so-news-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 1rem 1.4rem;
+    border: none;
+    outline: none;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.so-news-form button {
+    padding: 0 2.4rem;
+    background: var(--purple);
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.so-news-form button:hover {
+    background: var(--purple-dark);
+}
+
+/* ---------- FOOTER BOTTOM LINKS ---------- */
+.so-legal a {
+    color: #ccc;
+    text-decoration: none;
+}
+
+.so-legal a:hover {
+    color: var(--purple-light);
+}
+
+.so-legal span {
+    margin: 0 0.4rem;
+    color: #666;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1100px) {
+    .so-hero,
+    .so-list,
+    .so-hurry-wrap,
+    .so-news,
+    .site-footer {
+        zoom: 1;
+    }
+
+    .so-hero-text {
+        padding-left: 2.5rem;
+    }
+
+    .so-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .so-tag {
+        right: 4%;
+        width: 8rem;
+    }
+
+    .so-news {
+        padding: 1.6rem 2rem;
+    }
+
+    .so-news-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .so-news-form {
+        width: 100%;
+        flex: none;
+    }
+}
+
+@media (max-width: 700px) {
+    .so-hero {
+        min-height: 420px;
+        align-items: flex-end;
+    }
+
+    .so-hero-img {
+        width: 100%;
+        clip-path: none;
+        opacity: 0.45;
+    }
+
+    .so-hero-text {
+        padding: 2rem 1.5rem;
+    }
+
+    .so-tag {
+        right: 1rem;
+        width: 6.5rem;
+        padding-top: 3.2rem;
+    }
+
+    .so-tag span {
+        font-size: 1.9rem;
+    }
+
+    .so-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .so-hurry {
+        flex-wrap: wrap;
+        padding: 1.4rem;
+    }
+
+    .so-hurry-btn {
+        margin: 0;
+    }
+
+    .so-hurry-bag {
+        display: none;
+    }
+
+    .so-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.6rem;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   BUNDLE DEALS PAGE  (loads AFTER thrift.css)
+   Every class here starts with "bd-" on purpose, so nothing can
+   clash with the other pages. Keep this as its own file.
+   ========================================================= */
+
+:root {
+    --bd-scale: 1.2;       /* makes everything below the header bigger. 1 = normal, 1.3 = much bigger */
+    --bd-lavender: #f1ecfd;
+    --bd-lavender-2: #e6dcfb;
+}
+
+/* scale every section below the header */
+.bd-hero,
+.bd-list,
+.bd-perks-wrap,
+.bd-news-wrap,
+.site-footer {
+    zoom: var(--bd-scale);
+}
+
+/* ---------- HERO ---------- */
+.bd-hero {
+    position: relative;
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: #0c0c0f;
+    color: #fff;
+    margin-top: -2em;
+}
+
+.bd-hero-img {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 66%;
+    background: url('./thrifthub-images/1-hero-banners/hero-bundles.webp') center 40% / cover no-repeat;
+    clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.bd-hero-img::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(12, 12, 15, 0.9) 0%, rgba(12, 12, 15, 0.25) 55%, rgba(12, 12, 15, 0.05) 100%);
+}
+
+.bd-hero-text {
+    position: relative;
+    z-index: 2;
+    max-width: 38rem;
+    padding: 2rem 0 2rem 5rem;
+}
+
+.bd-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 1.1rem;
+    background: var(--purple);
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 999px;
+}
+
+.bd-hero h1 {
+    margin: 1rem 0 0.9rem;
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(2.6rem, 4.6vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1;
+}
+
+.bd-hero h1 span {
+    color: var(--purple-light);
+}
+
+.bd-hero-text p {
+    max-width: 24rem;
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+    line-height: 1.45;
+}
+
+.bd-hero-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.9rem 1.9rem;
+    background: var(--purple);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 999px;
+    transition: background 0.3s, transform 0.3s, gap 0.3s;
+}
+
+.bd-hero-btn:hover {
+    background: var(--purple-dark);
+    transform: translateY(-2px);
+    gap: 1rem;
+}
+
+/* "Bundle & Save" hanging tag */
+.bd-tag {
+    position: absolute;
+    z-index: 3;
+    right: 6%;
+    top: 0;
+    width: 10rem;
+    padding: 4.2rem 1rem 1.8rem;
+    background: var(--purple);
+    color: #fff;
+    text-align: center;
+    border-radius: 18px;
+    clip-path: polygon(50% 0, 100% 12%, 100% 100%, 0 100%, 0 12%);
+    transform-origin: top center;
+    transform: rotate(8deg);
+    animation: bdSwing 3.2s ease-in-out infinite;
+    filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.45));
+}
+
+.bd-tag::before {
+    content: "";
+    position: absolute;
+    top: 1.1rem;
+    left: 50%;
+    width: 14px;
+    height: 14px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: #111;
+}
+
+.bd-tag span {
+    display: block;
+    font-family: 'Caveat', 'Segoe Script', 'Brush Script MT', cursive;
+    font-size: 2.3rem;
+    font-weight: 700;
+    line-height: 0.95;
+    transform: rotate(-9deg);
+}
+
+@keyframes bdSwing {
+    0%, 100% { transform: rotate(6deg); }
+    50%      { transform: rotate(11deg); }
+}
+
+/* ---------- BUNDLE CARDS ---------- */
+.bd-list {
+    padding: 1.4rem 1.5rem 1rem;
+    background: #fff;
+}
+
+.bd-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+}
+
+.bd-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 1rem;
+    align-items: center;
+    padding: 2.6rem 1rem 1rem 1rem;
+    background: linear-gradient(135deg, var(--bd-lavender) 0%, var(--bd-lavender-2) 100%);
+    border: 1px solid #e8e0fa;
+    border-radius: 16px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.bd-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 28px rgba(124, 58, 237, 0.18);
+}
+
+/* "Buy 2 Get 10% Off" ribbon */
+.bd-ribbon {
+    position: absolute;
+    left: -1px;
+    top: 0.7rem;
+    padding: 0.4rem 1.6rem 0.4rem 0.9rem;
+    background: var(--purple);
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 0 0 14px 0;
+    clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%);
+    box-shadow: 0 6px 14px rgba(124, 58, 237, 0.35);
+}
+
+/* bundles with 3-4 items: give the photos more room */
+.bd-many {
+    grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+}
+
+.bd-many .bd-item {
+    aspect-ratio: 1 / 1.45;
+}
+
+.bd-many .bd-item + .bd-item {
+    margin-left: 0.8rem;
+}
+
+.bd-many .bd-item + .bd-item::before {
+    left: -0.8rem;
+    width: 1.6rem;
+    height: 1.6rem;
+}
+
+/* the product photos, side by side */
+.bd-items {
+    display: flex;
+    align-items: center;
+}
+
+.bd-item {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    aspect-ratio: 1 / 1.15;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #e6e3e0;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.bd-item + .bd-item {
+    margin-left: 1.1rem;
+}
+
+.bd-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+    display: block;
+    transition: transform 0.5s;
+}
+
+.bd-card:hover .bd-item img {
+    transform: scale(1.05);
+}
+
+/* the purple "+" between photos */
+.bd-item + .bd-item::before {
+    content: "+";
+    position: absolute;
+    z-index: 3;
+    left: -1.1rem;
+    top: 50%;
+    width: 1.8rem;
+    height: 1.8rem;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--purple);
+    color: #fff;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* the "+" sits outside the item, so let it show */
+.bd-item + .bd-item {
+    overflow: visible;
+}
+
+.bd-item + .bd-item img {
+    border-radius: 12px;
+}
+
+.bd-info h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #111;
+}
+
+.bd-any {
+    margin: 0.15rem 0 0.7rem;
+    font-size: 0.98rem;
+    color: #444;
+}
+
+.bd-was {
+    display: block;
+    font-size: 0.95rem;
+    color: #888;
+    text-decoration: line-through;
+}
+
+.bd-now {
+    display: block;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--purple);
+}
+
+.bd-save {
+    display: inline-block;
+    margin: 0.4rem 0 0.7rem;
+    padding: 0.3rem 1rem;
+    background: #d9c9fa;
+    color: var(--purple-dark);
+    font-size: 0.9rem;
+    font-weight: 700;
+    border-radius: 999px;
+}
+
+.bd-add {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 0.5rem;
+    background: #111;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.bd-add:hover,
+.bd-add.added {
+    background: var(--purple);
+}
+
+/* ---------- PERKS STRIP ---------- */
+.bd-perks-wrap {
+    padding: 0.6rem 1.5rem 1.2rem;
+    background: #fff;
+}
+
+.bd-perks {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 1rem 0.5rem;
+    background: var(--bd-lavender);
+    border-radius: 14px;
+}
+
+.bd-perk {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+    padding: 0.3rem 1rem;
+    border-right: 1px solid rgba(124, 58, 237, 0.25);
+}
+
+.bd-perk:last-child {
+    border-right: none;
+}
+
+.bd-perk i {
+    font-size: 2rem;
+    color: var(--purple);
+}
+
+.bd-perk h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #111;
+}
+
+.bd-perk p {
+    margin-top: 0.1rem;
+    font-size: 0.85rem;
+    color: #555;
+}
+
+/* ---------- PURPLE NEWSLETTER BAND ---------- */
+.bd-news-wrap {
+    padding: 0.2rem 1rem 1.2rem;
+    background: #fff;
+}
+
+.bd-news {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 1.4rem 4rem 1.4rem 3.5rem;
+    color: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    background: linear-gradient(100deg, #6d28d9 0%, #7c3aed 45%, #5b21b6 100%);
+}
+
+.bd-news-text {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+.bd-news-icon {
+    font-size: 2.6rem;
+}
+
+.bd-news h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.bd-news p {
+    margin-top: 0.2rem;
+    font-size: 0.95rem;
+    color: #e9defc;
+}
+
+.bd-news-form {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex: 0 1 480px;
+    margin-right: 5rem;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.bd-news-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.95rem 1.3rem;
+    border: none;
+    outline: none;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.bd-news-form button {
+    padding: 0 2.2rem;
+    background: var(--purple);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.bd-news-form button:hover {
+    background: var(--purple-dark);
+}
+
+.bd-news-hanger {
+    position: absolute;
+    right: 1.4rem;
+    top: 50%;
+    width: 4.2rem;
+    transform: translateY(-50%) rotate(-12deg);
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* ---------- FOOTER BOTTOM LINKS ---------- */
+.bd-legal a {
+    color: #ccc;
+    text-decoration: none;
+}
+
+.bd-legal a:hover {
+    color: var(--purple-light);
+}
+
+.bd-legal span {
+    margin: 0 0.4rem;
+    color: #666;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1100px) {
+    .bd-hero,
+    .bd-list,
+    .bd-perks-wrap,
+    .bd-news-wrap,
+    .site-footer {
+        zoom: 1;
+    }
+
+    .bd-hero-text {
+        padding-left: 2.5rem;
+    }
+
+    .bd-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bd-tag {
+        right: 4%;
+        width: 8.5rem;
+    }
+
+    .bd-perks {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 1rem;
+    }
+
+    .bd-perk:nth-child(2) {
+        border-right: none;
+    }
+
+    .bd-news {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.6rem 2rem;
+    }
+
+    .bd-news-form {
+        width: 100%;
+        flex: none;
+        margin-right: 0;
+    }
+
+    .bd-news-hanger {
+        display: none;
+    }
+}
+
+@media (max-width: 700px) {
+    .bd-hero {
+        min-height: 420px;
+        align-items: flex-end;
+    }
+
+    .bd-hero-img {
+        width: 100%;
+        clip-path: none;
+        opacity: 0.5;
+    }
+
+    .bd-hero-text {
+        padding: 2rem 1.5rem;
+    }
+
+    .bd-tag {
+        right: 1rem;
+        width: 6.8rem;
+        padding-top: 3.2rem;
+    }
+
+    .bd-tag span {
+        font-size: 1.6rem;
+    }
+
+    .bd-card {
+        grid-template-columns: 1fr;
+    }
+
+    .bd-perks {
+        grid-template-columns: 1fr;
+    }
+
+    .bd-perk {
+        justify-content: flex-start;
+        border-right: none;
+    }
+}

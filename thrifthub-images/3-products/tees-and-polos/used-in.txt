@@ -1,0 +1,7 @@
+USED IN: Shop page, Home 'Featured Finds', T-Shirt Bundle (tee-black, tee-mint, tee-brown), Mixed Style Bundle (tee-black).
+
+tee-black.webp  <-  1000185384.jpg  (crop out the hand)
+tee-mint.webp  <-  1000185387.jpg  (crop out PANMAX label; also About 'Eco-Friendly' block)
+tee-brown.webp  <-  1000185402.jpg  (crop tight, props in frame)
+polo-brown.webp  <-  1000185403.jpg
+shirt-graphic-white.webp  <-  1000185406.jpg

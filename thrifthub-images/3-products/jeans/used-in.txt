@@ -1,0 +1,9 @@
+USED IN: Shop page, Special Offers, Denim Bundle (jeans-cargo-blue, jeans-blue-dark).
+
+jeans-cargo-blue.webp  <-  1000185414.jpg  (best denim shot)
+jeans-black-wide.webp  <-  1000185417.jpg
+jeans-blue-dark.webp  <-  1000185418.jpg  (screenshot edges, crop them)
+jeans-blue-faded.webp  <-  1000185419.jpg  (props in frame, crop tight)
+jeans-star-patch.webp  <-  1000185413.jpg
+jeans-embroidered-script.webp  <-  1000185415.jpg
+jeans-black-red.webp  <-  1000185416.jpg

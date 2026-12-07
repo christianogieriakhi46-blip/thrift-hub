@@ -1,0 +1,10 @@
+USED IN: Full-width banners at the top of each page. Add a dark gradient overlay so text stays readable.
+
+hero-home.webp  <-  1000185380.jpg  (Home hero (flip with transform: scaleX(-1)))
+hero-shop.webp  <-  1000185378.jpg  (Shop page banner)
+hero-about.webp  <-  1000185390.jpg  (About page hero)
+about-strip.webp  <-  1000185383.jpg  (About page 'Dress Better. Shop Smarter.' strip)
+hero-deals.webp  <-  1000185379.jpg  (Deals page hero)
+hero-bundles.webp  <-  1000185382.jpg  (Bundle Deals page hero)
+hero-offers.webp  <-  1000185381.jpg  (Special Offers page hero)
+hero-contact.webp  <-  1000185377.jpg  (Contact page hero (also Home 'Limited Time Deals' banner))
