@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | ThriftHub</title>
+    <script src="transition.js"></script>
+    <link rel="stylesheet" href="thrift.css">
+    <link rel="stylesheet" href="contact.css">
+    <link rel="stylesheet" href="mobile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- TOP INFO BAR -->
+    <div class="info">
+        <div class="info-1"><i class="fa-solid fa-truck"></i>Free shipping on orders over N15,000</div>
+        <div class="info-2">Easy Returns | Secure Payment</div>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <img src="./thrifthub-images/1-hero-banners/thrift-logo.jpeg" alt="ThriftHub">
+
+        <div class="thrift-links">
+            <a href="index.html">Home</a>
+            <a href="thrift-shop.html">Shop</a>
+            <a href="thrift-about.html">About</a>
+            <a href="thrift-deals.html">Deals</a>
+            <a href="thrift-contact.html" class="active">Contact</a>
+        </div>
+
+        <div class="thrift-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Search for clothes...">
+        </div>
+
+        <div class="thrift-icon">
+            <a href="#" aria-label="Account"><i class="fa-solid fa-user"></i></a>
+            <a href="#" class="icon-wrap" aria-label="Wishlist"><i class="fa-regular fa-heart"></i><span class="badge zero" id="wishCount">0</span></a>
+            <a href="thrift-cart.html" class="icon-wrap" aria-label="Cart"><i class="fa-solid fa-cart-shopping"></i><span class="badge zero" id="cartCount">0</span></a>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="ct-hero">
+        <div class="ct-hero-img"></div>
+
+        <div class="ct-hero-text">
+            <span class="ct-kicker">Get in touch</span>
+            <h1>We'd Love to<br>Hear From You</h1>
+            <p>Have a question, suggestion or need help?<br>Our team is here for you.</p>
+            <a href="#message" class="ct-hero-btn"><i class="fa-regular fa-envelope"></i> Send Us a Message <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="ct-script">Shop<br>Smart.</div>
+    </section>
+
+    <!-- INFO CARDS + FORM -->
+    <section class="ct-main">
+        <div class="ct-grid">
+
+            <div class="ct-info">
+                <div class="ct-card">
+                    <span class="ct-icon"><i class="fa-solid fa-phone"></i></span>
+                    <div>
+                        <h4>Phone</h4>
+                        <p class="ct-strong"><a href="tel:+2349012345678">+234 901 234 5678</a></p>
+                        <p class="ct-soft">Mon – Sat, 9AM – 6PM</p>
+                    </div>
+                </div>
+
+                <div class="ct-card">
+                    <span class="ct-icon"><i class="fa-solid fa-envelope"></i></span>
+                    <div>
+                        <h4>Email</h4>
+                        <p class="ct-strong"><a href="mailto:hello@thrifthub.com">hello@thrifthub.com</a></p>
+                        <p class="ct-soft">We'll reply within 24 hours</p>
+                    </div>
+                </div>
+
+                <div class="ct-card">
+                    <span class="ct-icon"><i class="fa-solid fa-location-dot"></i></span>
+                    <div>
+                        <h4>Our Store</h4>
+                        <p class="ct-strong">123 Fashion Street,<br>Victoria Island, Lagos, Nigeria</p>
+                        <p class="ct-soft">Visit us for in-person shopping!</p>
+                    </div>
+                </div>
+
+                <div class="ct-card">
+                    <span class="ct-icon"><i class="fa-regular fa-clock"></i></span>
+                    <div>
+                        <h4>Business Hours</h4>
+                        <p class="ct-strong">Mon – Sat: 9AM – 7PM<br>Sun: 10AM – 5PM</p>
+                    </div>
+                </div>
+            </div>
+
+            <form class="ct-form" id="message" novalidate>
+                <div class="ct-form-head">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <div>
+                        <h2>Send Us a Message</h2>
+                        <p>Fill out the form below and we'll get back to you shortly.</p>
+                    </div>
+                </div>
+
+                <div class="ct-row">
+                    <div class="ct-field">
+                        <label for="ctName">Your Name <b>*</b></label>
+                        <input id="ctName" type="text" placeholder="John Doe" autocomplete="name" required>
+                        <small class="ct-err">Please enter your name.</small>
+                    </div>
+                    <div class="ct-field">
+                        <label for="ctEmail">Your Email <b>*</b></label>
+                        <input id="ctEmail" type="email" placeholder="you@example.com" autocomplete="email" required>
+                        <small class="ct-err">Please enter a valid email address.</small>
+                    </div>
+                </div>
+
+                <div class="ct-field">
+                    <label for="ctSubject">Subject</label>
+                    <div class="ct-select">
+                        <select id="ctSubject">
+                            <option value="">Select a subject</option>
+                            <option>Order enquiry</option>
+                            <option>Returns &amp; exchanges</option>
+                            <option>Shipping &amp; delivery</option>
+                            <option>Product question</option>
+                            <option>Feedback &amp; suggestions</option>
+                            <option>Something else</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                </div>
+
+                <div class="ct-field">
+                    <label for="ctText">Your Message <b>*</b></label>
+                    <textarea id="ctText" rows="4" placeholder="Type your message..." required></textarea>
+                    <small class="ct-err">Please write a short message.</small>
+                </div>
+
+                <button type="submit" class="ct-send"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+                <p class="ct-thanks" id="ctThanks" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- FAQ + MAP -->
+    <section class="ct-lower">
+        <div class="ct-grid ct-grid-2">
+
+            <div class="ct-faq">
+                <div class="ct-faq-head">
+                    <span class="ct-q"><i class="fa-solid fa-question"></i></span>
+                    <div>
+                        <h2>Frequently Asked Questions</h2>
+                        <p>Find quick answers to common questions.</p>
+                    </div>
+                    <a href="#" class="ct-viewall">View All FAQs <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <div class="ct-acc" id="ctFaq">
+                    <div class="ct-item">
+                        <button type="button" class="ct-qbtn" aria-expanded="false">How do I track my order? <i class="fa-solid fa-chevron-down"></i></button>
+                        <div class="ct-ans"><p>Once your order ships, we'll email you a tracking link. You can also message us with your order number and we'll update you.</p></div>
+                    </div>
+                    <div class="ct-item">
+                        <button type="button" class="ct-qbtn" aria-expanded="false">What is your return policy? <i class="fa-solid fa-chevron-down"></i></button>
+                        <div class="ct-ans"><p>You can return items within 7 days of delivery if they are unworn and in the same condition you received them.</p></div>
+                    </div>
+                    <div class="ct-item">
+                        <button type="button" class="ct-qbtn" aria-expanded="false">Do you offer international shipping? <i class="fa-solid fa-chevron-down"></i></button>
+                        <div class="ct-ans"><p>For now we deliver across Nigeria only. International shipping is something we're working on, so watch this space.</p></div>
+                    </div>
+                    <div class="ct-item">
+                        <button type="button" class="ct-qbtn" aria-expanded="false">How can I get a discount? <i class="fa-solid fa-chevron-down"></i></button>
+                        <div class="ct-ans"><p>Check our <a href="thrift-deals.html">Deals page</a> for bundles and special offers, and subscribe to the newsletter for early access.</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ct-map">
+                <iframe title="ThriftHub store location"
+                        src="https://www.google.com/maps?q=Victoria+Island,+Lagos,+Nigeria&output=embed"
+                        loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER BAND -->
+    <section class="ct-news-wrap">
+        <div class="ct-news">
+            <div class="ct-news-text">
+                <i class="fa-regular fa-envelope ct-news-icon"></i>
+                <div>
+                    <h3>Subscribe to Our Newsletter</h3>
+                    <p>Get exclusive deals, new arrivals and fashion tips.</p>
+                </div>
+            </div>
+            <form class="ct-news-form">
+                <input type="email" placeholder="Enter your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-main">
+
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <img src="./thrifthub-images/1-hero-banners/thrift-logo-light.png" alt="ThriftHub Logo">
+                </div>
+                <p>Wear it. Love it. Repeat.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="thrift-home.html">Home</a>
+                <a href="thrift-shop.html">Shop</a>
+                <a href="thrift-about.html">About</a>
+                <a href="thrift-contact.html">Contact</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Help</h4>
+                <a href="#">FAQs</a>
+                <a href="#">Shipping Info</a>
+                <a href="#">Returns &amp; Exchanges</a>
+                <a href="#">Size Guide</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="socials">
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-pay">
+                <i class="fa-brands fa-cc-visa"></i>
+                <i class="fa-brands fa-cc-mastercard"></i>
+                <span class="paystack"><i class="fa-solid fa-bars-staggered"></i> Paystack</span>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 ThriftHub. All rights reserved.</p>
+            <p class="ct-legal"><a href="#">Privacy Policy</a> <span>|</span> <a href="#">Terms &amp; Conditions</a></p>
+        </div>
+    </footer>
+
+    <script src="contact.js"></script>
+    <script src="search.js"></script>
+</body>
+</html>

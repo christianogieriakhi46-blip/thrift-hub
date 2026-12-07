@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | ThriftHub</title>
+    <script src="transition.js"></script>
+    <link rel="stylesheet" href="thrift.css">
+    <link rel="stylesheet" href="cart.css">
+    <link rel="stylesheet" href="mobile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- TOP INFO BAR -->
+    <div class="info">
+        <div class="info-1"><i class="fa-solid fa-truck"></i>Free shipping on orders over N15,000</div>
+        <div class="info-2">Easy Returns | Secure Payment</div>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <img src="./thrifthub-images/1-hero-banners/thrift-logo.jpeg" alt="ThriftHub">
+
+        <div class="thrift-links">
+            <a href="index.html">Home</a>
+            <a href="thrift-shop.html">Shop</a>
+            <a href="thrift-about.html">About</a>
+            <a href="thrift-deals.html">Deals</a>
+            <a href="thrift-contact.html">Contact</a>
+        </div>
+
+        <div class="thrift-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Search for clothes...">
+        </div>
+
+        <div class="thrift-icon">
+            <a href="#" aria-label="Account"><i class="fa-solid fa-user"></i></a>
+            <a href="#" class="icon-wrap" aria-label="Wishlist"><i class="fa-regular fa-heart"></i><span class="badge zero" id="wishCount">0</span></a>
+            <a href="thrift-cart.html" class="icon-wrap ca-here" aria-label="Cart"><i class="fa-solid fa-cart-shopping"></i><span class="badge zero" id="cartCount">0</span></a>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="ca-hero">
+        <div class="ca-hero-text">
+            <h1>Your <span>Cart</span></h1>
+            <p>Review your items before checkout</p>
+        </div>
+        <div class="ca-hero-icon" aria-hidden="true">
+            <i class="ca-lines"></i>
+            <i class="fa-solid fa-cart-shopping"></i>
+        </div>
+    </section>
+
+    <!-- CART + SUMMARY -->
+    <main class="ca-wrap">
+        <div class="ca-layout">
+
+            <section class="ca-items" aria-label="Cart items">
+                <div class="ca-items-head">
+                    <h2><i class="fa-solid fa-cart-shopping"></i> Cart Items <span id="caCount">(0)</span></h2>
+                    <button type="button" class="ca-clear" id="caClear"><i class="fa-solid fa-trash"></i> Clear Cart</button>
+                </div>
+
+                <div id="caList"><!-- rows are rendered by cart.js --></div>
+
+                <div class="ca-empty" id="caEmpty" hidden>
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <h3>Your cart is empty</h3>
+                    <p>Looks like you haven't added anything yet.</p>
+                    <a href="thrift-shop.html" class="ca-btn ca-btn-main">Start Shopping <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </section>
+
+            <aside class="ca-summary" id="caSummary">
+                <h2><span class="ca-sum-icon"><i class="fa-solid fa-receipt"></i></span> Order Summary</h2>
+
+                <div class="ca-line"><span id="caSubLabel">Subtotal</span><b id="caSub">₦0</b></div>
+                <div class="ca-line ca-green"><span>Discount</span><b id="caDisc">-₦0</b></div>
+                <div class="ca-line">
+                    <span>Shipping Fee <i class="fa-regular fa-circle-question" title="Free shipping on orders over ₦15,000"></i></span>
+                    <b id="caShip">₦0</b>
+                </div>
+                <p class="ca-shipnote" id="caShipNote"></p>
+
+                <div class="ca-total"><span>Total</span><b id="caTotal">₦0</b></div>
+
+                <button type="button" class="ca-btn ca-btn-main" id="caCheckout"><i class="fa-solid fa-lock"></i> Proceed to Checkout <i class="fa-solid fa-arrow-right"></i></button>
+                <div class="ca-or"><span>OR</span></div>
+                <a href="thrift-shop.html" class="ca-btn ca-btn-soft"><i class="fa-solid fa-cart-shopping"></i> Continue Shopping</a>
+            </aside>
+        </div>
+
+        <a href="thrift-shop.html" class="ca-back"><i class="fa-solid fa-arrow-left"></i> Continue Shopping</a>
+    </main>
+
+    <!-- YOU MAY ALSO LIKE -->
+    <section class="ca-rec">
+        <div class="ca-rec-head">
+            <h2><i class="fa-solid fa-star"></i> You May Also Like</h2>
+            <a href="thrift-shop.html" class="ca-more">View More <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="ca-rec-grid" id="caRec"><!-- rendered by cart.js --></div>
+    </section>
+
+    <div class="ca-toast" id="caToast" role="status" aria-live="polite"></div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-main">
+
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <img src="./thrifthub-images/1-hero-banners/thrift-logo-light.png" alt="ThriftHub Logo">
+                </div>
+                <p>Wear it. Love it. Repeat.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="thrift-home.html">Home</a>
+                <a href="thrift-shop.html">Shop</a>
+                <a href="thrift-about.html">About</a>
+                <a href="thrift-contact.html">Contact</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Help</h4>
+                <a href="#">FAQs</a>
+                <a href="#">Shipping Info</a>
+                <a href="#">Returns &amp; Exchanges</a>
+                <a href="#">Size Guide</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="socials">
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-pay">
+                <i class="fa-brands fa-cc-visa"></i>
+                <i class="fa-brands fa-cc-mastercard"></i>
+                <span class="paystack"><i class="fa-solid fa-bars-staggered"></i> Paystack</span>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 ThriftHub. All rights reserved.</p>
+            <p class="ca-legal"><a href="#">Privacy Policy</a> <span>|</span> <a href="#">Terms &amp; Conditions</a></p>
+        </div>
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="cart.js"></script>
+    <script src="search.js"></script>
+    <script src="search.js"></script>
+</body>
+</html>
