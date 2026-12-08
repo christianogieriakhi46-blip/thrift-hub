@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deals | ThriftHub</title>
+    <script src="transition.js"></script>
+    <link rel="stylesheet" href="thrift.css">
+    <link rel="stylesheet" href="deals.css">
+    <link rel="stylesheet" href="mobile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- TOP INFO BAR -->
+    <div class="info">
+        <div class="info-1"><i class="fa-solid fa-truck"></i>Free shipping on orders over N15,000</div>
+        <div class="info-2">Easy Returns | Secure Payment</div>
+    </div>
+
+    <!-- HEADER ("Deals" is active) -->
+    <header>
+        <img src="./thrifthub-images/1-hero-banners/thrift-logo.jpeg" alt="ThriftHub">
+
+        <div class="thrift-links">
+            <a href="index.html">Home</a>
+            <a href="thrift-shop.html">Shop</a>
+            <a href="thrift-about.html">About</a>
+            <a href="thrift-deals.html" class="active">Deals</a>
+            <a href="thrift-contact.html">Contact</a>
+        </div>
+
+        <div class="thrift-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Search for clothes...">
+        </div>
+
+        <div class="thrift-icon">
+            <a href="#" aria-label="Account"><i class="fa-solid fa-user"></i></a>
+            <a href="#" class="icon-wrap" aria-label="Wishlist"><i class="fa-regular fa-heart"></i><span class="badge zero" id="wishCount">0</span></a>
+            <a href="thrift-cart.html" class="icon-wrap" aria-label="Cart"><i class="fa-solid fa-cart-shopping"></i><span class="badge zero" id="cartCount">0</span></a>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="deals-hero">
+        <div class="deals-hero-text">
+            <span class="pill">Big Savings. Better Style.</span>
+            <h1>ThriftHub<br><span>Deals</span></h1>
+            <p>Grab amazing discounts on your favorite thrift fashion.</p>
+            <a href="thrift-shop.html" class="btn-purple">Shop All Deals <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="hero-tag">
+            <span>UP TO</span>
+            <strong>30%</strong>
+            <span>OFF</span>
+        </div>
+    </section>
+
+    <!-- 3 PROMO CARDS -->
+    <section class="promos">
+
+        <!-- flash deals + countdown -->
+        <div class="promo promo-flash">
+            <i class="fa-solid fa-bolt promo-bolt"></i>
+            <div class="promo-body">
+                <h3>Flash Deals</h3>
+                <p>Limited time offers!</p>
+                <div class="countdown" id="countdown">
+                    <div class="cd-box"><b id="cdDays">00</b><small>Days</small></div>
+                    <span class="cd-sep">:</span>
+                    <div class="cd-box"><b id="cdHours">12</b><small>Hrs</small></div>
+                    <span class="cd-sep">:</span>
+                    <div class="cd-box"><b id="cdMins">45</b><small>Mins</small></div>
+                    <span class="cd-sep">:</span>
+                    <div class="cd-box"><b id="cdSecs">30</b><small>Secs</small></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- special offers -->
+        <div class="promo promo-offers">
+            <div class="promo-body">
+                <div class="promo-title">
+                    <i class="fa-solid fa-gift"></i>
+                    <div>
+                        <h3>Special Offers</h3>
+                        <p>More style for less.</p>
+                    </div>
+                </div>
+                <a href="thrift-special-deals.html" class="promo-btn">View Offers <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="promo-img" style="background-image:url('./thrifthub-images/3-products/jeans/jeans-cargo-blue.webp')"></div>
+        </div>
+
+        <!-- bundle deals -->
+        <div class="promo promo-bundle">
+            <div class="promo-body">
+                <div class="promo-title">
+                    <i class="fa-solid fa-tag"></i>
+                    <div>
+                        <h3>Bundle Deals</h3>
+                        <p>Buy more, save more!</p>
+                    </div>
+                </div>
+                <a href="thrift-bundle-deals.html" class="promo-btn light">Shop Bundles <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="promo-img" style="background-image:url('./thrifthub-images/3-products/hoodies/hoodie-gray.webp')"></div>
+        </div>
+    </section>
+
+    <!-- HOT DEALS -->
+    <section class="hot">
+        <div class="hot-head">
+            <h2>Hot Deals</h2>
+            <a href="thrift-shop.html" class="view-all">View All Deals <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="hot-grid" id="hotGrid">
+            <!-- cards are rendered by deals.js -->
+        </div>
+    </section>
+
+    <!-- BIG BANNER -->
+    <section class="mega">
+        <div class="mega-card">
+            <div class="mega-bag"><i class="fa-solid fa-bag-shopping"></i><b>%</b></div>
+
+            <div class="mega-text">
+                <p>Limited Time Only!</p>
+                <h2>Get 30% Off</h2>
+                <span>on selected items. Don't miss out!</span>
+            </div>
+
+            <div class="mega-divider"></div>
+
+            <a href="thrift-shop.html" class="mega-btn">Shop the Deal <i class="fa-solid fa-arrow-right"></i></a>
+
+            <div class="mega-img"></div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER BAND -->
+    <section class="deals-news">
+        <div class="deals-news-inner">
+            <div class="deals-news-text">
+                <div class="news-icon"><i class="fa-solid fa-envelope"></i></div>
+                <div>
+                    <h3>Join Our Newsletter</h3>
+                    <p>Get exclusive deals, new arrivals and fashion tips.</p>
+                </div>
+            </div>
+            <form class="deals-news-form">
+                <input type="email" placeholder="Enter your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-main">
+
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <img src="./thrifthub-images/1-hero-banners/thrift-logo-light.png" alt="ThriftHub Logo">
+                </div>
+                <p>Wear it. Love it. Repeat.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="thrift-shop.html">Shop</a>
+                <a href="thrift-about.html">About</a>
+                <a href="thrift-contact.html">Contact</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Help</h4>
+                <a href="#">FAQs</a>
+                <a href="#">Shipping Info</a>
+                <a href="#">Returns &amp; Exchanges</a>
+                <a href="#">Size Guide</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="socials">
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-pay">
+                <i class="fa-brands fa-cc-visa"></i>
+                <i class="fa-brands fa-cc-mastercard"></i>
+                <span class="paystack"><i class="fa-solid fa-bars-staggered"></i> Paystack</span>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 ThriftHub. All rights reserved.</p>
+            <p class="legal"><a href="#">Privacy Policy</a> <span>|</span> <a href="#">Terms &amp; Conditions</a></p>
+        </div>
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="deals.js"></script>
+    <script src="search.js"></script>
+</body>
+</html>
