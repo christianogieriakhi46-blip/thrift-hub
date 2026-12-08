@@ -1,0 +1,514 @@
+/* =========================================================
+   MOBILE FIXES  (mobile.css)
+
+   HOW TO USE
+   Add this line in the <head> of EVERY page, AFTER all the other
+   stylesheets, so these rules win when two rules clash:
+       <link rel="stylesheet" href="mobile.css">
+
+   Every rule is inside a max-width media query, so the desktop and
+   tablet layouts do not change at all. Delete this file and the
+   <link> lines and the site goes back to exactly how it was.
+
+   Sections:
+     1. Newsletter boxes (every page)
+     2. Product cards + "Add to Cart" buttons (home, shop, deals)
+     3. Section headings
+     4. Home page
+     5. Deals page: hero tag, countdown, hot deals grid
+     6. Shop page: 2 columns, compact list view
+     7. Very small phones (320px - 380px)
+     8. Phone redesign: hero, categories, regular product cards, shop banner
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   1. NEWSLETTER BOXES
+   PROBLEM: input and button sat side by side, so the placeholder
+            got cut off ("Enter your e...").
+   FIX:     stack them: input on top, button underneath.
+   --------------------------------------------------------- */
+@media (max-width: 560px) {
+    .news-form:not(.footer-news-form),
+    .about-news-form,
+    .bd-news-form,
+    .ct-news-form,
+    .deals-news-form,
+    .so-news-form {
+        flex: none;              /* old rules set a width as the flex size; drop it */
+        width: 100%;
+        margin-right: 0;
+        flex-direction: column;  /* stack */
+        gap: 0.6rem;
+        padding: 0;
+        background: transparent; /* the white box moves to the input itself */
+        overflow: visible;
+    }
+
+    .news-form:not(.footer-news-form) input,
+    .about-news-form input,
+    .bd-news-form input,
+    .ct-news-form input,
+    .deals-news-form input,
+    .so-news-form input {
+        width: 100%;
+        padding: 0.9rem 1.1rem;
+        background: #fff;
+        border-radius: 12px;
+    }
+
+    .news-form:not(.footer-news-form) button,
+    .about-news-form button,
+    .bd-news-form button,
+    .ct-news-form button,
+    .deals-news-form button,
+    .so-news-form button {
+        width: 100%;
+        padding: 0.9rem 1rem;
+        border-radius: 12px;
+    }
+
+    /* the bundles page card is purple, so a purple button disappears: make it dark */
+    .bd-news-form button {
+        background: #111;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   2. PRODUCT CARDS + ADD TO CART
+   PROBLEM: "Add to Cart" wrapped onto two lines, and cards in
+            the same row had buttons at different heights.
+   FIX:     keep the text on one line, make it a bit smaller, and
+            let the button sit at the bottom of an equal-height card.
+   --------------------------------------------------------- */
+@media (max-width: 700px) {
+    .product-card,
+    .deal-card {
+        min-width: 0;            /* lets a card shrink instead of pushing the grid wider */
+    }
+
+    .add-cart,
+    .deal-add {
+        white-space: nowrap;     /* never break "Add to Cart" into two lines */
+        font-size: 0.85rem;
+        padding: 0.75rem 0.4rem;
+        gap: 0.4rem;
+    }
+
+    /* home: equal-height cards, button pinned to the bottom */
+    .thrift-featured .product-card {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .thrift-featured .product-info {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+
+    .thrift-featured .add-cart {
+        margin-top: auto;
+    }
+
+    .price {
+        font-size: 1.1rem;
+    }
+
+    .old-price {
+        font-size: 0.85rem;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   3. SECTION HEADINGS
+   PROBLEM: "View All Products" was squeezed into 2-3 lines
+            beside the heading.
+   FIX:     smaller heading, link stays on one line, and the row is
+            allowed to wrap if a very small phone needs it.
+   --------------------------------------------------------- */
+@media (max-width: 700px) {
+    .section-head,
+    .hot-head {
+        flex-wrap: wrap;
+        gap: 0.4rem 1rem;
+    }
+
+    .section-head h2 {
+        font-size: 1.5rem;
+    }
+
+    .view-all {
+        white-space: nowrap;
+        font-size: 0.9rem;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   4. HOME PAGE
+   --------------------------------------------------------- */
+@media (max-width: 700px) {
+    .home-deal-content h2 {
+        font-size: 2rem;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   5. DEALS PAGE
+   --------------------------------------------------------- */
+@media (max-width: 600px) {
+
+    /* 5a. HERO TAG ("UP TO 70% OFF") covered the title.
+           Make the tag smaller and push the text down, so the text
+           starts below the tag instead of underneath it. */
+    .deals-hero {
+        min-height: 440px;
+    }
+
+    .deals-hero-text {
+        padding: 5.5rem 1.2rem 2rem;
+    }
+
+    .hero-tag {
+        right: 0.8rem;
+        width: 5.2rem;
+        padding: 2.6rem 0.4rem 1.1rem;
+    }
+
+    .hero-tag span {
+        font-size: 0.85rem;
+    }
+
+    .hero-tag strong {
+        font-size: 1.8rem;
+    }
+
+    .deals-hero h1 {
+        font-size: clamp(2.3rem, 11vw, 3rem);
+    }
+
+    /* 5b. FLASH DEALS COUNTDOWN
+           The old rule had flex-wrap: wrap, so the 4th box (Secs)
+           dropped to a second line. Keep all four on one row. */
+    .promo-flash {
+        padding: 1.2rem;
+        gap: 0.8rem;
+    }
+
+    .promo-body {
+        flex: 1;                 /* let the text block fill the card... */
+        min-width: 0;            /* ...and be allowed to shrink */
+    }
+
+    .countdown {
+        flex-wrap: nowrap;
+        gap: 0.25rem;
+    }
+
+    .cd-box {
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 0.3rem 0.2rem;
+    }
+
+    .cd-box b {
+        font-size: 1.05rem;
+    }
+
+    .cd-box small {
+        font-size: 0.62rem;
+    }
+
+    /* 5c. HOT DEALS GRID: the right-hand card was cut off.
+           1fr can't shrink below its content; minmax(0, 1fr) can. */
+    .hot {
+        padding: 1.2rem 1rem 1.8rem;
+    }
+
+    .hot-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.7rem;
+    }
+
+    .deal-price {
+        flex-wrap: wrap;
+        gap: 0.1rem 0.5rem;
+    }
+
+    .deal-price b {
+        font-size: 1rem;
+    }
+}
+
+/* the lightning icon is decoration; hide it on small phones to free space */
+@media (max-width: 480px) {
+    .promo-bolt {
+        display: none;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   6. SHOP PAGE
+   PROBLEM: one huge product per row, so 38 products meant endless
+            scrolling. The grid/list buttons did nothing useful.
+   FIX:     grid view = 2 columns, list view = small picture on the
+            left and details on the right.
+   --------------------------------------------------------- */
+@media (max-width: 600px) {
+
+    /* grid view: 2 columns */
+    .shop-main .product-grid:not(.list) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.7rem;
+    }
+
+    .shop-main .product-card {
+        padding: 0.5rem;
+        border-radius: 14px;
+    }
+
+    .shop-main .product-info {
+        padding: 0.7rem 0.3rem 0.2rem;
+    }
+
+    .shop-main .product-info h3 {
+        font-size: 0.9rem;
+        margin-bottom: 0.4rem;
+    }
+
+    .shop-main .price-row {
+        margin-bottom: 0.7rem;
+    }
+
+    /* the condition tag ("Excellent . M/L/XL") moves to the bottom-left of the
+       photo so it no longer collides with the heart button at the top */
+    .shop-main .product-card .tag {
+        top: auto;
+        bottom: 0.5rem;
+        left: 0.5rem;
+        font-size: 0.62rem;
+        padding: 0.15rem 0.5rem;
+        max-width: calc(100% - 1rem);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .shop-main .wish-btn {
+        top: 0.5rem;
+        right: 0.5rem;
+        width: 2rem;
+        height: 2rem;
+        font-size: 0.95rem;
+    }
+
+    /* list view: picture on the left, details on the right */
+    .product-grid.list .product-card {
+        grid-template-columns: 110px minmax(0, 1fr);
+        gap: 0.8rem;
+        align-items: center;
+    }
+
+    .product-grid.list .product-img {
+        aspect-ratio: 1 / 1.15;
+    }
+
+    .product-grid.list .product-info {
+        padding: 0.3rem 0.3rem 0.3rem 0;
+    }
+
+    .product-grid.list .add-cart {
+        max-width: none;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   8. PHONE REDESIGN: calmer hero, compact categories, regular cards
+   PROBLEM: the home hero headline wrapped to 4 giant lines and filled
+            the whole screen; category tiles were huge; product cards
+            had different image crops, title lengths and price layouts,
+            so rows looked ragged; the shop banner was very tall.
+   FIX:     smaller hero text anchored at the bottom over a darker
+            photo, 3 small category tiles per row, and ONE card shape
+            used everywhere (square photo, 2-line title slot, price
+            on its own line, discount underneath).
+   --------------------------------------------------------- */
+@media (max-width: 700px) {
+
+    /* 8a. HOME HERO */
+    .thrift-hero {
+        height: clamp(380px, 64svh, 470px);   /* shorter, so the page below peeks in */
+        min-height: 0;
+    }
+
+    .hero-slide {
+        background-position: center;
+    }
+
+    /* one even dark layer from top to bottom, darker at the bottom where the text sits */
+    .hero-overlay {
+        background: linear-gradient(180deg,
+            rgba(0, 0, 0, 0.25) 0%,
+            rgba(0, 0, 0, 0.45) 40%,
+            rgba(0, 0, 0, 0.82) 100%);
+    }
+
+    /* text sits at the bottom instead of the middle */
+    .hero-content {
+        top: auto;
+        bottom: 3.2rem;
+        transform: none;
+    }
+
+    .hero-kicker {
+        font-size: 0.72rem;
+        letter-spacing: 0.06em;
+        margin-bottom: 0.6rem;
+        color: #d8b4fe;                       /* lighter purple: readable on the photo */
+    }
+
+    .hero-content h1 {
+        font-size: clamp(1.7rem, 8.5vw, 2.4rem);   /* 2 lines instead of 4 */
+        line-height: 1.12;
+    }
+
+    .hero-content h1 span {
+        color: var(--purple-light);
+    }
+
+    .hero-sub {
+        font-size: 1rem;
+        margin: 0.7rem 0 1.2rem;
+    }
+
+    .hero-btn {
+        padding: 0.8rem 1.6rem;
+        font-size: 1rem;
+    }
+
+    .hero-dots {
+        bottom: 1.2rem;
+    }
+
+    /* 8b. CATEGORIES: 3 small tiles per row instead of 2 big ones */
+    .thrift-categories {
+        padding: 2rem 1rem 1.2rem;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.6rem;
+    }
+
+    .category-card {
+        padding: 1rem 0.3rem;
+        gap: 0.5rem;
+        font-size: 0.82rem;
+        border-radius: 14px;
+    }
+
+    .category-card i {
+        font-size: 1.5rem;
+    }
+
+    /* tighter space between home sections */
+    .thrift-featured {
+        padding: 0.5rem 1rem 2rem;
+    }
+
+    .thrift-deals {
+        padding: 0 1rem 2rem;
+    }
+
+    /* 8c. EVERY PRODUCT CARD THE SAME SHAPE (home + shop) */
+    .product-img,
+    .shop-main .product-img {
+        aspect-ratio: 1 / 1;                  /* same square photo on every card */
+    }
+
+    .product-info h3,
+    .shop-main .product-info h3 {
+        font-size: 0.9rem;
+        line-height: 1.25;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;                /* at most 2 lines... */
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        min-height: 2.5em;                    /* ...and always room for 2, so prices line up */
+    }
+
+    .price-row,
+    .shop-main .price-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.2rem 0.5rem;
+        margin-bottom: 0.8rem;
+    }
+
+    .price-row .price {
+        flex: 0 0 100%;                       /* price on its own line */
+    }
+
+    .price-row .discount {
+        margin-left: 0;                       /* old price + discount share the next line */
+    }
+
+    /* 8d. SHOP BANNER: was 280px tall, now just big enough */
+    .shop-banner {
+        min-height: 0;
+        padding: 1.4rem 1rem;
+        gap: 0.8rem;
+    }
+
+    .shop-banner h1 {
+        font-size: 1.9rem;
+    }
+
+    .shop-banner p {
+        margin-top: 0.4rem;
+        font-size: 0.95rem;
+    }
+
+    .breadcrumb {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.85rem;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   7. VERY SMALL PHONES
+   Some phones show pages at 320px wide or less (big display size
+   or font size set in Android settings). Make buttons tighter.
+   --------------------------------------------------------- */
+@media (max-width: 380px) {
+    .add-cart i,
+    .deal-add i {
+        display: none;           /* drop the cart icon so the words fit */
+    }
+
+    .cd-sep {
+        display: none;           /* the ":" between countdown boxes */
+    }
+
+    /* smaller old price + discount badge so they share one line on every card */
+    .old-price {
+        font-size: 0.78rem;
+    }
+
+    .price-row {
+        gap: 0.2rem 0.4rem;
+    }
+
+    .price-row .discount {
+        font-size: 0.72rem;
+        padding: 0.15rem 0.45rem;
+    }
+}
